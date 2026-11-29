@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+
+# Local-only files
+.env*
+.openai/
+.codex/
+attachments/
+private/
+work/
+outputs/
+*.log
+*.local
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db

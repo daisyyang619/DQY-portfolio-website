@@ -1,0 +1,90 @@
+.section {
+  border-top: 1px solid var(--journal-line);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(30px, 5vw, 72px);
+  max-width: 980px;
+  padding-block: clamp(40px, 7vw, 84px);
+}
+.copy h2 { font-size: clamp(2rem, 4.5vw, 3.65rem); }
+.copy h3 { margin-top: 1rem; color: #285b45; font-size: 1.35rem; }
+.copy p { max-width: 45ch; margin-top: .65rem; }
+.copy .greeting { color: #285b45; font-weight: 650; margin-top: 1.05rem; }
+.polaroid {
+  position: relative;
+  background: white;
+  padding: 10px 10px 0;
+  border: 1px solid #dce2d9;
+  border-radius: 5px;
+  box-shadow: 0 8px 20px #19372a14;
+  transform: rotate(-3deg);
+}
+.polaroid summary { list-style: none; cursor: pointer; position: relative; }
+.polaroid summary::-webkit-details-marker { display: none; }
+.polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.1;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+}
+.caption {
+  display: block;
+  padding: .8rem .25rem;
+  text-align: center;
+  font-style: italic;
+  font-weight: 650;
+  line-height: 1.35;
+  color: #285b45;
+}
+.paw {
+  position: absolute;
+  right: 12px;
+  bottom: 64px;
+  color: #285b45;
+  background: white;
+  border-radius: 50%;
+  padding: 5px;
+  opacity: 0;
+  transform: translateY(6px) rotate(15deg);
+  transition: opacity .22s ease, transform .22s ease;
+}
+.polaroid:hover .paw, .polaroid:focus-within .paw, .polaroid[open] .paw {
+  opacity: 1;
+  transform: translateY(0) rotate(15deg);
+}
+.polaroid .bubble {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  margin: 0;
+  padding: .5rem .78rem;
+  border: 1px solid #b9c8bb;
+  border-radius: 999px 999px 4px 999px;
+  background: #f8f8f5;
+  color: #285b45;
+  font-size: .9rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+@media (max-width: 680px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding-inline: 6px; }
+  .photoPair { width: min(100%, 410px); justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paw { transition: none; transform: rotate(15deg); }
+}
+.photoPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(10px, 2vw, 20px);
+  padding: 8px;
+}
+.photoPair > :nth-child(2) { transform: rotate(3deg); }
+.photoPair > :nth-child(2) img { object-position: center; }
